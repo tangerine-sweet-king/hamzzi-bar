@@ -49,6 +49,7 @@ h1{top:max(20px,calc(40px + var(--o) / 2))}
 #menu{top:auto;bottom:82px;grid-auto-rows:76px}
 .go{top:auto;bottom:20px}
 #card{top:var(--ct);bottom:82px;height:auto}
+main:not(.s2) #msg{width:266px;background:rgba(255,255,255,.57);border-radius:10px;padding:6px 0;line-height:19px;color:#212529}
 </style>
 </head>
 <body>
@@ -91,7 +92,7 @@ const show=(id,on)=>$(id).toggleAttribute('hidden',!on);
 $('go').onclick=()=>{
   show('menu',0);show('go',0);$('stage').className='s2';
   $('title').textContent='칵테일 흔드는 중...';
-  $('msg').innerHTML=sel.map(i=>I[i][1]).join(' + ')+'<br>쉐킷쉐킷짜~';
+  $('msg').innerHTML=sel.map(i=>I[i][1]).join(' + ')+'<br>쉐킷쉐킷찌~';
   
   setTimeout(serve,2600);
 };

@@ -40,6 +40,15 @@ button{font:inherit;cursor:pointer;color:#3d2b1f}
 @keyframes sh{from{transform:translateX(-4px) rotate(-3deg)}to{transform:translateX(4px) rotate(3deg)}}
 @keyframes sv{from{transform:translateX(160px)}}
 @media(prefers-reduced-motion:reduce){.s2 #msg,.serve{animation:none}}
+main{height:var(--h);background-size:var(--bw) var(--bh);background-position:center var(--o)}
+h1{top:max(20px,calc(40px + var(--o) / 2))}
+#msg{top:max(112px,calc(174px + var(--o)))}
+.s2 h1{top:calc(230px + var(--o))}.s2 #msg{top:calc(283px + var(--o))}
+.s3 h1{top:max(20px,calc(88px + var(--o)))}
+#glass{top:calc(298px + var(--o))}
+#menu{top:auto;bottom:82px;grid-auto-rows:76px}
+.go{top:auto;bottom:20px}
+#card{top:var(--ct);bottom:82px;height:auto}
 </style>
 </head>
 <body>
@@ -108,7 +117,13 @@ $('again').onclick=()=>{
   $('msg').innerHTML='어서 와. 찌.<br>끌리는 재료 3가지를 골라 줘. 찌.';
   
 };
-function fit(){const k=Math.min(innerWidth/390,innerHeight/844),b=$('box').style;b.width=390*k+'px';b.height=844*k+'px';$('stage').style.transform=`scale(${k})`}
+function fit(){
+  const W=innerWidth,V=innerHeight,k=Math.min(W/390,V/640),H=Math.min(V/k,900),b=$('box').style,t=$('stage').style;
+  const bh=Math.max(844,H);
+  b.width=390*k+'px';b.height=H*k+'px';t.transform=`scale(${k})`;
+  t.setProperty('--h',H+'px');t.setProperty('--bh',bh+'px');t.setProperty('--bw',bh*390/844+'px');
+  t.setProperty('--o',Math.min(0,(H-844)*.4)+'px');t.setProperty('--ct',Math.max(290,H-427)+'px');
+}
 addEventListener('resize',fit);fit();
 </script>
 </body>
